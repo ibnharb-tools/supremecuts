@@ -1,0 +1,18 @@
+# Place this file at the ROOT of the repo (same level as package.json)
+
+[build]
+  command = "pnpm --filter @workspace/supreme-cuts... run build"
+  publish = "artifacts/supreme-cuts/dist/public"
+
+[build.environment]
+  # vite.config.ts throws if these are missing (Replit always injects PORT; Netlify does not)
+  PORT = "3000"
+  BASE_PATH = "/"
+  NODE_VERSION = "20"
+
+# The app uses client-side routing (wouter), so every path must serve index.html
+# or /about, /services, /booking, /thank-you will 404 on direct load or refresh.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
