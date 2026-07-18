@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "SupremeCuts Hairdressing"
+version = "1.0.0"
+id = "artifacts/supreme-cuts"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22713
+
+[services.development]
+run = "pnpm --filter @workspace/supreme-cuts run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/supreme-cuts", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/supreme-cuts/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22713"
+BASE_PATH = "/"

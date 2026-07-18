@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,700;0,6..12,800&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-ivory: #FFF9F4;
+  --color-blush: #FDEDE9;
+  --color-rose: #FBE0DA;
+  --color-red: #E30613;
+  --color-berry: #43101E;
+  --color-warm-ink: #5A2733;
+  --color-soft-gold: #E8A93D;
+  --color-rose-light: #FFB3A3;
+
+  --color-background: var(--color-ivory);
+  --color-foreground: var(--color-warm-ink);
+  --color-border: var(--color-rose);
+  --color-input: var(--color-rose);
+  --color-ring: var(--color-red);
+  
+  --color-primary: var(--color-red);
+  --color-primary-foreground: #FFFFFF;
+  
+  --color-card: #FFFFFF;
+  --color-card-foreground: var(--color-warm-ink);
+  --color-card-border: var(--color-rose);
+
+  --color-muted: var(--color-blush);
+  --color-muted-foreground: var(--color-warm-ink);
+
+  --font-sans: 'Nunito Sans', sans-serif;
+  --font-serif: 'Fraunces', serif;
+
+  --shadow-card: 0 18px 45px rgba(67, 16, 30, 0.1);
+  --shadow-hover: 0 24px 50px rgba(67, 16, 30, 0.15);
+}
+
+:root {
+  --background: 30 100% 98%;
+  --foreground: 346 39% 25%;
+  --border: 11 81% 92%;
+  --input: 11 81% 92%;
+  --ring: 356 95% 45%;
+  --primary: 356 95% 45%;
+  --primary-foreground: 0 0% 100%;
+  --card: 0 0% 100%;
+  --card-foreground: 346 39% 25%;
+  --card-border: 11 81% 92%;
+  --muted: 12 83% 95%;
+  --muted-foreground: 346 39% 25%;
+  
+  --radius: 24px;
+}
+
+.dark {
+  --background: 343 62% 16%;
+  --foreground: 30 100% 98%;
+  --border: 346 39% 25%;
+  --input: 346 39% 25%;
+  --ring: 356 95% 45%;
+  --primary: 356 95% 45%;
+  --primary-foreground: 0 0% 100%;
+  --card: 346 39% 25%;
+  --card-foreground: 30 100% 98%;
+  --card-border: 346 39% 25%;
+  --muted: 346 39% 25%;
+  --muted-foreground: 30 100% 98%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-ivory text-warm-ink;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-berry;
+  }
+}
+
+.wave-divider {
+  @apply w-full leading-[0] block;
+}
+
+.wave-divider svg {
+  @apply w-[100%] h-auto block;
+  transform: translateY(1px);
+}
+
+.card-shadow {
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-shadow:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(67,16,30,0.15);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(67,16,30,0.2);
+}
+
+.btn-pill:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(227,6,19,0.3);
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-full px-6 py-3 font-bold transition-all duration-300 focus:outline-none;
+  background: linear-gradient(to right, #E30613, #ff2a38);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(227,6,19,0.35);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(227,6,19,0.45);
+}
+
+.btn-primary:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(227,6,19,0.3);
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center rounded-full px-6 py-3 font-bold transition-all duration-300 focus:outline-none;
+  background: transparent;
+  color: var(--color-warm-ink);
+  border: 2px solid var(--color-rose);
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-outline:hover {
+  border-color: var(--color-red);
+  color: var(--color-red);
+  background: var(--color-blush);
+  transform: translateY(-2px);
+}
+
+.blob-mask {
+  border-radius: 48% 52% 45% 55% / 52% 46% 54% 48%;
+  overflow: hidden;
+}
+
+.ribbon-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' viewBox='0 0 1440 800' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-100 400C150 200 350 600 700 400C1050 200 1250 600 1540 400' stroke='%23FBE0DA' stroke-width='40' fill='none' stroke-linecap='round' opacity='0.6'/%3E%3Cpath d='M-100 500C200 300 300 700 800 500C1300 300 1400 700 1540 500' stroke='%23FDEDE9' stroke-width='60' fill='none' stroke-linecap='round' opacity='0.7'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+}
