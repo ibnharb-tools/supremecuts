@@ -204,16 +204,16 @@ export default function Booking() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="w-full lg:w-[35%] bg-blush/60 rounded-[32px] p-8 card-shadow border border-rose sticky top-28"
+              className="w-full lg:w-[35%] bg-blush/60 rounded-[32px] p-8 card-shadow border border-rose self-start"
             >
               <h2 className="text-3xl font-serif text-berry mb-8">Prefer to talk?</h2>
               
               <div className="space-y-6 mb-12">
-                <a href="tel:204-795-9404" className="flex items-center gap-4 text-warm-ink hover:text-red transition-colors group">
+                <a href="tel:204-795-9402" className="flex items-center gap-4 text-warm-ink hover:text-red transition-colors group">
                   <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm group-hover:shadow-md transition-all">
                     <IconPhone className="w-5 h-5 text-red" />
                   </div>
-                  <span className="font-bold text-lg">204-795-9404</span>
+                  <span className="font-bold text-lg">204-795-9402</span>
                 </a>
                 
                 <a href="mailto:supremecuts@gmail.com" className="flex items-center gap-4 text-warm-ink hover:text-red transition-colors group">

@@ -93,11 +93,11 @@ export function Layout({ children }: LayoutProps) {
 
           <div className="flex flex-col gap-4">
             <h4 className="font-serif text-xl text-white mb-2">Contact</h4>
-            <a href="tel:204-795-9404" className="flex items-center gap-3 text-rose/80 hover:text-white transition-colors w-fit group">
+            <a href="tel:204-795-9402" className="flex items-center gap-3 text-rose/80 hover:text-white transition-colors w-fit group">
               <span className="w-10 h-10 rounded-full bg-rose-light/10 flex items-center justify-center text-rose-light group-hover:bg-rose-light/20 transition-colors">
                 <IconPhone className="w-5 h-5" />
               </span>
-              204-795-9404
+              204-795-9402
             </a>
             <a href="mailto:supremecuts@gmail.com" className="flex items-center gap-3 text-rose/80 hover:text-white transition-colors w-fit group">
               <span className="w-10 h-10 rounded-full bg-rose-light/10 flex items-center justify-center text-rose-light group-hover:bg-rose-light/20 transition-colors">
